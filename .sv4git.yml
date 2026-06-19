@@ -1,0 +1,63 @@
+version: '1.1'
+
+versioning:
+    update-major: [breaking-change]
+    update-minor: [feat]
+    update-patch: [build, ci, chore, docs, fix, perf, refactor, style, test]
+    ignore-unknown: true
+
+release-notes:
+    sections:
+        - name: Breaking Changes
+          section-type: breaking-changes
+        - name: Features
+          section-type: commits
+          commit-types: [feat]
+        - name: Bug Fixes
+          section-type: commits
+          commit-types: [fix]
+        - name: Improvements
+          section-type: commits
+          commit-types: [perf, refactor]
+        - name: Maintenance
+          section-type: commits
+          commit-types: [build, ci, chore, docs, style, test]
+
+branches:
+    prefix: ([a-z]+\/)?
+    suffix: (-.*)?
+    disable-issue: true
+    skip: [master]
+    skip-detached: false
+
+commit-message:
+    types:
+        [
+            build,
+            ci,
+            chore,
+            docs,
+            feat,
+            fix,
+            perf,
+            refactor,
+            revert,
+            style,
+            test,
+        ]
+    scope:
+        values:
+            - root # root package
+            - defer # pkg/defer
+            - ctx # pkg/ctx
+            - cli # pkg/cli
+            - prompt # pkg/prompt
+            - files # pkg/files
+            - plugin # pkg/plugin
+            - create # app/create
+    footer:
+        issue:
+            key: ''
+            use-hash: true
+    issue:
+        regex: '[0-9]+'

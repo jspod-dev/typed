@@ -1,0 +1,3 @@
+tag:
+    pattern: '%d.%d.%d'
+    filter: '[0-9]*'
