@@ -1,0 +1,44 @@
+{
+    "name": "@jspod.dev/defer",
+    "version": "0.0.1",
+    "description": "Deferred execution — register async cleanup callbacks that run on scope exit",
+    "license": "AGPL-3.0",
+    "author": "Maksim Kalenich <max@jspod.dev>",
+    "type": "module",
+    "files": [
+        "src",
+        "types.d.ts",
+        "LICENSE"
+    ],
+    "exports": {
+        ".": {
+            "types": "./types.d.ts",
+            "default": "./src/index.js"
+        }
+    },
+    "scripts": {
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "keywords": [
+        "defer",
+        "deferred",
+        "cleanup",
+        "scope",
+        "async"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jspod-dev/typed",
+        "directory": "pkg/defer"
+    },
+    "devDependencies": {
+        "vitest": "*"
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "name": "@jspod.dev/typed-project",
+    "version": "0.0.1",
+    "private": true,
+    "license": "AGPL-3.0",
+    "description": "Libraries and applications to inititate and manage typed js/ts projects",
+    "author": "Maksim Kalenich <max@jspod.dev>",
+    "type": "module",
+    "workspaces": [
+        "app/*",
+        "pkg/*"
+    ],
+    "scripts": {
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest --coverage"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jspod-dev/typed"
+    },
+    "devDependencies": {
+        "eslint": "^10",
+        "eslint-config-prettier": "^10",
+        "prettier": "^3",
+        "vitest": "^2"
+    }
+}
