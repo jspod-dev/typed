@@ -1,7 +1,8 @@
 /**
  * @typedef {import('../types').defer} defer
+ * @typedef {import('../types').DeferScope} DeferScope
+ * @typedef {import('../types').DeferredCallback} DeferredCallback
  * @typedef {import('../types').Deferred} Deferred
- * @typedef {import('../types').Callback} Callback
  */
 
 /**
@@ -15,7 +16,7 @@ export const defer = async (scope) => {
   }
 
   /**
-   * @type {Callback[]}
+   * @type {DeferredCallback[]}
    */
   const stack = [];
   let settled = false;
