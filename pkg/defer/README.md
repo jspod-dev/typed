@@ -87,6 +87,91 @@ await defer(async (def) => {
 });
 ```
 
+## Comparison with native `using` statement
+
+JavaScript's [`using` statement](https://github.com/tc39/proposal-explicit-resource-management) (stage 3 proposal) provides native resource cleanup via `Symbol.dispose`. Here's how `defer` compares:
+
+### Support & Browser Compatibility
+
+| Feature                | `defer`         | `using`                             |
+| ---------------------- | --------------- | ----------------------------------- |
+| Node.js 18+            | ✅ Works today  | ⏳ Node 20.12+ (experimental)       |
+| Modern browsers        | ✅ Works today  | ❌ Not supported yet (stage 3)      |
+| Async cleanup          | ✅ Full support | ⚠️ Limited in early implementations |
+| Universally compatible | ✅ Yes          | ❌ No                               |
+| Runtime overhead       | ✅ Minimal      | ✅ Native (zero overhead)           |
+
+**Key difference**: `defer` works **today** across all Node.js versions and browsers. `using` requires the resource management proposal to finalize and browsers to implement it.
+
+### Expressiveness Comparison
+
+**`defer` - Direct callback approach:**
+
+```js
+await defer(async (def) => {
+  const file = await fs.open('data.json');
+  def(() => file.close()); // Cleanup defined right after resource
+
+  const socket = await connect();
+  def(socket.disconnect); // Any callback works
+});
+```
+
+**`using` - Disposable protocol approach:**
+
+```js
+using file = await fs.open('data.json'); // Resource must implement Symbol.dispose
+using socket = await connect(); // Both must have [Symbol.dispose]
+```
+
+### When to choose `defer`
+
+**Use `defer` when:**
+
+- You need to support current JavaScript (Node 18+, all browsers)
+- Resources don't implement the `Disposable` protocol
+- You want maximum flexibility in cleanup logic
+- You need to register multiple cleanups for a single resource
+
+```js
+// defer handles any cleanup pattern
+await defer(async (def) => {
+  const buffer = Buffer.alloc(1024);
+  def(() => buffer.clear()); // Manual cleanup
+
+  const timer = setTimeout(() => {}, 1000);
+  def(() => clearTimeout(timer)); // Event cleanup
+
+  const resource = new CustomResource();
+  def(async () => resource.cleanup()); // Async cleanup
+
+  // Process all resources...
+});
+```
+
+### When `using` might be better (when available)
+
+**Use `using` when:**
+
+- Resources implement `Symbol.dispose` (standard library eventually)
+- You're targeting future JavaScript and can require modern runtimes
+- You want zero runtime overhead (native implementation)
+- You prefer declarative syntax over functional
+
+```js
+// When available and implemented universally
+using file = await fs.open('data.json');
+using socket = await connect();
+// Automatic cleanup at block exit
+```
+
+### Complementary, not competing
+
+`defer` and `using` serve complementary purposes:
+
+- **`defer`**: A practical, universal solution that works **now** with **any resource**
+- **`using`**: A future standard for resources that implement `Symbol.dispose`
+
 ## License
 
 AGPL-3.0
