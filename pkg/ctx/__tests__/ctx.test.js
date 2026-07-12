@@ -16,7 +16,7 @@ describe('Context', () => {
       expect(ctx).toHaveProperty('find');
     });
 
-    it('returns a different instance each time', () => {
+    it('returns a different Context instance each time', () => {
       const ctx1 = newCtx();
       const ctx2 = newCtx();
 
@@ -25,14 +25,14 @@ describe('Context', () => {
   });
 
   describe('scope(namespace, callback)', () => {
-    it('calls the callback with an extend function', async () => {
-      let extendWasCalled = false;
+    it('calls the callback with an extend function to extend the context', async () => {
+      let extendWasProvided = false;
       await ctx.scope('test', (extend) => {
         expect(typeof extend).toBe('function');
-        extendWasCalled = true;
+        extendWasProvided = true;
       });
 
-      expect(extendWasCalled).toBe(true);
+      expect(extendWasProvided).toBe(true);
     });
 
     it('allows async callbacks', async () => {
@@ -43,6 +43,13 @@ describe('Context', () => {
       });
 
       expect(resolved).toBe(true);
+    });
+
+    it('register namespace and merges additions into the namespace', async () => {
+      await ctx.scope('namespace', (extend) => {
+        extend({ key: 'value' });
+      });
+      expect(ctx.get('namespace.key')).toEqual('value');
     });
 
     it('merges additions into the namespace', async () => {
