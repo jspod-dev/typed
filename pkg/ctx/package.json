@@ -1,0 +1,44 @@
+{
+    "name": "@jspod.dev/ctx",
+    "version": "0.0.1",
+    "description": "Temporally-scoped execution context — progressively enrichable, permanently readable",
+    "license": "AGPL-3.0",
+    "author": "Maksim Kalenich <max@jspod.dev>",
+    "type": "module",
+    "files": [
+        "src",
+        "types.d.ts",
+        "LICENSE"
+    ],
+    "exports": {
+        ".": {
+            "types": "./types.d.ts",
+            "default": "./src/index.js"
+        }
+    },
+    "scripts": {
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "keywords": [
+        "context",
+        "ctx",
+        "scope",
+        "execution-context",
+        "async"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/jspod-dev/typed",
+        "directory": "pkg/ctx"
+    },
+    "devDependencies": {
+        "vitest": "*"
+    }
+}
