@@ -1,1 +1,1 @@
-export { newCtx } from './ctx.js';
+export { newCtx, CtxScopeError } from './ctx.js';

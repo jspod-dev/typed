@@ -2,6 +2,15 @@ export type Namespace = string;
 
 export type Path = string;
 
+export interface ContextScopeError extends Error {
+  namespace: Namespace;
+  reason:
+    | 'already-committed'
+    | 'scope-settled'
+    | 'reserved-namespace'
+    | 'reserved-key';
+}
+
 export interface ContextValue<T> {
   get value(): T;
 

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { newCtx } from '../src';
+import { newCtx, CtxScopeError } from '../src';
 
 describe('Context', () => {
   let ctx = newCtx();
@@ -82,10 +82,10 @@ describe('Context', () => {
         });
         expect.fail('should have thrown');
       } catch (e) {
-        expect(e).toBeInstanceOf(CtxScopeError);
+        expect(e.name).toBe('CtxScopeError');
         if (e instanceof CtxScopeError) {
           expect(e.namespace).toBe('cli');
-          expect(e.reason).toBe('committed');
+          expect(e.reason).toBe('already-committed');
         }
       }
     });

@@ -1,7 +1,24 @@
 /**
  * @typedef {import('../types').newContext} newContext
  * @typedef {import('../types').Context} Context
+ * @typedef {import('../types').ContextScopeError} ContextScopeError
  */
+
+/**
+ * @implements {ContextScopeError}
+ */
+export class CtxScopeError extends Error {
+  /**
+   * @param {ContextScopeError['namespace']} namespace
+   * @param {ContextScopeError['reason']} reason
+   */
+  constructor(namespace, reason) {
+    super(`Namespace "${namespace}" is ${reason}`);
+    this.name = 'CtxScopeError';
+    this.namespace = namespace;
+    this.reason = reason;
+  }
+}
 
 /**
  * @implements {Context}
@@ -16,6 +33,7 @@ class Ctx {
   #extend = (namespace) => (state) => {
     this.#state = {
       ...this.#state,
+      [namespace]: namespace,
       ...Object.fromEntries(
         Object.entries(state).map(([key, value]) => [
           `${namespace}.${key}`,
@@ -30,6 +48,9 @@ class Ctx {
    * @param {Parameters<Context['scope']>[1]} callback
    */
   scope(namespace, callback) {
+    if (namespace in this.#state) {
+      throw new CtxScopeError(namespace, 'already-committed');
+    }
     return callback(this.#extend(namespace));
   }
 
