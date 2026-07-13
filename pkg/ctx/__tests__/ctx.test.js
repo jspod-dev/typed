@@ -104,7 +104,7 @@ describe('Context', () => {
         expect(e).toBeInstanceOf(CtxScopeError);
         if (e instanceof CtxScopeError) {
           expect(e.namespace).toBe('cli');
-          expect(e.reason).toBe('settled');
+          expect(e.reason).toBe('scope-settled');
         }
       }
     });

@@ -28,30 +28,42 @@ class Ctx {
 
   /**
    * @param {Parameters<Context['scope']>[0]} namespace
-   * @return {Parameters<Parameters<Context['scope']>[1]>[0]}
-   */
-  #extend = (namespace) => (state) => {
-    this.#state = {
-      ...this.#state,
-      [namespace]: namespace,
-      ...Object.fromEntries(
-        Object.entries(state).map(([key, value]) => [
-          `${namespace}.${key}`,
-          value,
-        ])
-      ),
-    };
-  };
-
-  /**
-   * @param {Parameters<Context['scope']>[0]} namespace
    * @param {Parameters<Context['scope']>[1]} callback
    */
   scope(namespace, callback) {
     if (namespace in this.#state) {
       throw new CtxScopeError(namespace, 'already-committed');
     }
-    return callback(this.#extend(namespace));
+    let scopeSettled = false;
+    /**
+     * @param {Parameters<Context['scope']>[0]} namespace
+     * @return {Parameters<Parameters<Context['scope']>[1]>[0]}
+     */
+    const extend = (namespace) => (state) => {
+      if (typeof state !== 'object') {
+        throw new TypeError('state must be an object');
+      }
+
+      if (scopeSettled) {
+        throw new CtxScopeError(namespace, 'scope-settled');
+      }
+
+      this.#state = {
+        ...this.#state,
+        [namespace]: namespace,
+        ...Object.fromEntries(
+          Object.entries(state).map(([key, value]) => [
+            `${namespace}.${key}`,
+            value,
+          ])
+        ),
+      };
+    };
+    try {
+      callback(extend(namespace));
+    } finally {
+      scopeSettled = true;
+    }
   }
 
   /**
