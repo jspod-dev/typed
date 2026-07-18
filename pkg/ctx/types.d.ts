@@ -11,13 +11,11 @@ export interface ContextScopeError extends Error {
     | 'reserved-key';
 }
 
-export interface ContextValue<T> {
+export declare class ContextValue<T> {
+  constructor(value: T, found: boolean);
   get value(): T;
-
   get found(): boolean;
-
   map<U>(fn: (value: T) => U): U;
-
   or<U>(defaultValue: U): T | U;
 }
 
@@ -28,11 +26,8 @@ export interface Context {
       extend: (state: Record<string, unknown>) => void
     ) => void | Promise<void>
   ): void | Promise<void>;
-
   has(path: Path): boolean;
-
   get(path: Path): unknown | never;
-
   find<T>(path: Path, defaultValue?: T): ContextValue<T> | undefined;
 }
 
