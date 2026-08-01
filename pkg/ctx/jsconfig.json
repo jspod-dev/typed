@@ -1,0 +1,12 @@
+{
+    "compilerOptions": {
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "Bundler",
+        "noEmit": true,
+        "checkJs": true,
+        "strict": true
+    },
+    "include": ["src/**/*", "types/**/*"],
+    "exclude": ["node_modules", "__tests__"]
+}
