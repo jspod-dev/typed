@@ -67,6 +67,22 @@ class CtxValue {
 }
 
 /**
+ * @param {string} namespace
+ * @param {object} state
+ * @return {Generator<[string, unknown]>}
+ */
+function* flatten(namespace, state) {
+  for (const [key, value] of Object.entries(state)) {
+    const path = `${namespace}.${key}`;
+    if (value !== null && typeof value === 'object') {
+      yield* flatten(path, value);
+    }
+    yield [path, value];
+  }
+  yield [namespace, state];
+}
+
+/**
  * @implements {Context}
  */
 class Ctx {
@@ -84,21 +100,6 @@ class Ctx {
     let scopeSettled = false;
 
     /**
-     * @param {string} namespace
-     * @param {object} state
-     */
-    function* traverse(namespace, state) {
-      for (const [key, value] of Object.entries(state)) {
-        if (typeof value === 'object' && value !== null) {
-          yield* traverse(`${namespace}.${key}`, value);
-        } else {
-          yield [`${namespace}.${key}`, value];
-        }
-      }
-      yield [namespace, state];
-    }
-
-    /**
      * @param {Parameters<Parameters<Parameters<Context['scope']>[1]>[0]>[0]} state
      */
     const extend = (state) => {
@@ -112,7 +113,7 @@ class Ctx {
 
       this.#state = Object.freeze({
         ...this.#state,
-        ...Object.fromEntries(traverse(namespace, state)),
+        ...Object.fromEntries(flatten(namespace, state)),
       });
     };
 
